@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run ITAutoSec tests
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -ExecutionPolicy Bypass -File .\Run-Tests.ps1 -OutputRoot .\TestResults
+
+      - name: Run lint helper
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -Command "& .\Invoke-ITAutoSecLint.ps1 -InstallIfMissing"
+
+      - name: Upload test artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ITAutoSec-TestResults
+          path: TestResults
+
+      - name: Upload SARIF report
+        if: success()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: TestResults/report.sarif

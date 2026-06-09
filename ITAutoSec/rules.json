@@ -1,0 +1,68 @@
+{
+  "Rules": {
+    "SecretKeywords": [
+      "password",
+      "passwd",
+      "secret",
+      "token",
+      "apikey",
+      "key",
+      "connectionstring",
+      "pwd",
+      "credential",
+      "auth"
+    ],
+    "UnsafeCommands": [
+      "Invoke-Expression",
+      "iex",
+      "Invoke-Command",
+      "Start-Process",
+      "New-Object",
+      "Add-Type",
+      "DownloadFile",
+      "Invoke-WebRequest",
+      "Invoke-RestMethod",
+      "Install-Module",
+      "Install-Package",
+      "Register-ObjectEvent"
+    ],
+    "SslBypassStrings": [
+      "ServerCertificateValidationCallback",
+      "ServicePointManager"
+    ],
+    "SuspiciousPatterns": [
+      "FromBase64String",
+      "FromHexString",
+      "System.Convert::FromHexString",
+      "0x",
+      "Get-Credential",
+      "Read-Host -AsSecureString",
+      "System.Text.Encoding",
+      "System.Convert::FromBase64String",
+      "Invoke-Expression",
+      "IEX",
+      "certutil",
+      "bitsadmin",
+      "certutil.exe",
+      "bitsadmin.exe",
+      "WebClient",
+      "DownloadFile",
+      "Get-WmiObject",
+      "Get-ADUser"
+    ],
+    "SecretPatterns": [
+      "api_key",
+      "api-key",
+      "apikey",
+      "access_token",
+      "private_key",
+      "secret",
+      "password",
+      "pwd",
+      "credential",
+      "connectionstring"
+    ],
+    "CleartextSecureStringRegex": "ConvertTo-SecureString\\s+.*-AsPlainText\\s+-Force",
+    "ExecutionPolicyBypassRegex": "-ExecutionPolicy\\s+Bypass|-ep\\s+bypass|-ExecutionPolicy\\s+Unrestricted"
+  }
+}
